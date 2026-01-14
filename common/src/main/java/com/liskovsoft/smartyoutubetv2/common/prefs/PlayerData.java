@@ -81,6 +81,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     private boolean mIsEndingTimeEnabled;
     private boolean mIsDoubleRefreshRateEnabled;
     private boolean mIsSeekConfirmPlayEnabled;
+    private boolean mIsSeekPlayEnabled;
     private int mStartSeekIncrementMs;
     private float mSubtitleScale;
     private float mPlayerVolume;
@@ -185,6 +186,15 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
 
     public void setSeekConfirmPlayEnabled(boolean enable) {
         mIsSeekConfirmPlayEnabled = enable;
+        persistState();
+    }
+
+    public boolean isSeekPlayEnabled() {
+        return mIsSeekPlayEnabled;
+    }
+
+    public void setSeekPlayEnabled(boolean enable) {
+        mIsSeekPlayEnabled = enable;
         persistState();
     }
 

@@ -431,13 +431,23 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> {
                     mPlayerData.setSeekConfirmPauseEnabled(false);
                     mPlayerData.setSeekConfirmPlayEnabled(false);
+                    mPlayerData.setSeekPlayEnabled(false);
                 },
-                !mPlayerData.isSeekConfirmPauseEnabled() && !mPlayerData.isSeekConfirmPlayEnabled()));
+                !mPlayerData.isSeekConfirmPauseEnabled() && !mPlayerData.isSeekConfirmPlayEnabled() && !mPlayerData.isSeekPlayEnabled()));
+
+        options.add(UiOptionItem.from(getContext().getString(R.string.player_seek_play),
+                option -> {
+                    mPlayerData.setSeekConfirmPauseEnabled(false);
+                    mPlayerData.setSeekConfirmPlayEnabled(false);
+                    mPlayerData.setSeekPlayEnabled(true);
+                },
+                mPlayerData.isSeekPlayEnabled()));
 
         options.add(UiOptionItem.from(getContext().getString(R.string.player_seek_confirmation_pause),
                 option -> {
                     mPlayerData.setSeekConfirmPauseEnabled(true);
                     mPlayerData.setSeekConfirmPlayEnabled(false);
+                    mPlayerData.setSeekPlayEnabled(false);
                 },
                 mPlayerData.isSeekConfirmPauseEnabled()));
 
@@ -445,6 +455,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> {
                     mPlayerData.setSeekConfirmPauseEnabled(false);
                     mPlayerData.setSeekConfirmPlayEnabled(true);
+                    mPlayerData.setSeekPlayEnabled(false);
                 },
                 mPlayerData.isSeekConfirmPlayEnabled()));
 
